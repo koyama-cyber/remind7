@@ -7,20 +7,35 @@
 </head>
 <body>
 <script>
-    // 今日から2年後（24ヶ月後）の日付を自動計算
-    const today = new Date();
-    const futureDate = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
-    
-    // 日付の形を整える
-    const year = futureDate.getFullYear();
-    const month = futureDate.getMonth() + 1;
-    const day = futureDate.getDate();
-    
-    // リマインくんに送る「日付＋時間＋お店の文章」を作成
-    const msg = `ソフトバンク下館店です！ご契約から2年が経過しました。ご利用いただきありがとうございます！見直しの時期になりましたので当店へご来店くださいませ♪※本体代金が高くなる可能性があります。下記URLもしくはお電話でご予約可能です！ https://www.softbank.jp/shop/search/detail/T516/ TEL：0296-26-6555 ${year}年${month}月${day}日 10:00`;
-    
-    // LINEの送信画面へ自動でジャンプする
-    window.location.href = "https://line.me/R/share?text=" + encodeURIComponent(msg);
+    // 現在のページのURLに「?step=2」がついているか確認
+    const urlParams = new URLSearchParams(window.location.search);
+    const step = urlParams.get('step');
+
+    if (step === '2') {
+        // 【ステップ2】2年後の10:00を計算してLINEに送る
+        const today = new Date();
+        const futureDate = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
+        const year = futureDate.getFullYear();
+        const month = futureDate.getMonth() + 1;
+        const day = futureDate.getDate();
+        const dateText = `${year}年${month}月${day}日 10:00`;
+
+        window.location.href = "https://line.me/R/share?text=" + encodeURIComponent(dateText);
+    } else {
+        // 【ステップ1】最初にお店のお知らせ文章だけをLINEに送る
+        const shopText = `ソフトバンク下館店です！\n\nご契約から2年が経過しました。\nご利用いただきありがとうございます！\n\n見直しの時期になりましたので当店へご来店くださいませ♪\n※本体代金が高くなる可能性があります。\n\n下記URLもしくはお電話でご予約可能です！\n\nhttps://www.softbank.jp/shop/search/detail/T516/\n\nTEL：0296-26-6555`;
+
+        // 文章を送信したあと、自動的にステップ2（日付送信）へ切り替わるように仕込む
+        const nextUrl = window.location.href.split('?')[0] + '?step=2';
+        
+        // 先にLINEを開く
+        window.location.href = "https://line.me/R/share?text=" + encodeURIComponent(shopText);
+        
+        // 裏側でページをステップ2の状態に切り替えておく
+        setTimeout(() => {
+            window.location.href = nextUrl;
+        }, 1000);
+    }
 </script>
 </body>
 </html>
