@@ -7,20 +7,18 @@
 </head>
 <body>
 <script>
-    // 今日から2年後（24ヶ月後）の日付を自動計算
+    // 今日から半年後（6ヶ月後）の日付を自動計算
     const today = new Date();
-    const futureDate = new Date(today.getFullYear() + 2, today.getMonth(), today.getDate());
+    const futureDate = new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
     
-    // 日付の形を整える
+    // 日付と時間を形を整える（例：2026年11月31日 10:00）
     const year = futureDate.getFullYear();
     const month = futureDate.getMonth() + 1;
     const day = futureDate.getDate();
-    
-    // お店の案内文（文章のあとに改行をたくさん入れて、日付を下に隠します）
-    const msg = `ソフトバンク下館店です！\n\nご契約から2年が経過しました。\nご利用いただきありがとうございます！\n\n見直しの時期になりましたので当店へご来店くださいませ♪\n※本体代金が高くなる可能性があります。\n\n下記URLもしくはお電話でご予約可能です！\n\nhttps://www.softbank.jp/shop/search/detail/T516/\n\nTEL：0296-26-6555\n\n\n\n\n\n\n\n\n\n\n${year}年${month}月${day}日 10:00`;
+    const dateText = `${year}年${month}月${day}日 10:00`;
     
     // LINEの送信画面へ自動でジャンプする
-    window.location.href = "https://line.me/R/share?text=" + encodeURIComponent(msg);
+    window.location.href = "https://line.me/R/share?text=" + encodeURIComponent(dateText);
 </script>
 </body>
 </html>
